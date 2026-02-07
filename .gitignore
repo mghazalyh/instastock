@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+pnpm-lock.yaml
+
+# Build output
+/dist/
+preview/.vite/
+.vite/
+.vscode/
+
+# Env / local
+.env*
+.DS_Store
+Thumbs.db
+.idea/
+
+# Misc caches
+*.local
+.sass-cache/
+.cache/
+.parcel-cache/

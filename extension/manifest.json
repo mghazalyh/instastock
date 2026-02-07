@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Overnight Watchlist",
+  "description": "Fetch extended-hours quotes from Yahoo Finance's spark API without an API key.",
+  "version": "0.1.0",
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    },
+    "default_title": "Open Overnight Watchlist",
+    "default_popup": "popup.html"
+  },
+  "host_permissions": ["https://query1.finance.yahoo.com/*"]
+}

@@ -1,0 +1,204 @@
+:root {
+  color-scheme: dark;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --bg: #0e1524;
+  --panel: #141c2f;
+  --border: #1f2a44;
+  --text: #f4f8ff;
+  --muted: #8ea2c7;
+  --accent: #4bb8ff;
+  --positive: #17d88a;
+  --negative: #ff4e70;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 420px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  padding: 16px;
+  background: var(--bg);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+header h1 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: border 0.2s, background 0.2s;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.status-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.status-bar strong {
+  color: var(--text);
+}
+
+.table-wrapper {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+thead {
+  background: #1c253d;
+}
+
+th, td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #1f2b47;
+}
+
+th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.symbol {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.tag {
+  font-size: 0.65rem;
+  background: #252f47;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.value-positive {
+  color: var(--positive);
+}
+
+.value-negative {
+  color: var(--negative);
+}
+
+.settings-panel {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(20, 28, 47, 0.9);
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settings-panel[data-open="true"] {
+  display: flex;
+}
+
+.settings-panel label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.settings-panel input {
+  font: inherit;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.settings-panel small {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.empty-state {
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.error {
+  color: var(--negative);
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 1rem;
+  font-size: 0.7rem;
+  background: rgba(75, 184, 255, 0.2);
+  color: var(--accent);
+}
+
+.extended-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.loader {
+  width: 100%;
+  text-align: center;
+  padding: 12px;
+  color: var(--muted);
+}

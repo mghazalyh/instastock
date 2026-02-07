@@ -1,0 +1,8 @@
+[
+  {"symbol": "GME", "displayName": "GameStop Corp"},
+  {"symbol": "SIVR", "displayName": "abrdn Physical Silver Shares ETF"},
+  {"symbol": "BITO", "displayName": "ProShares Bitcoin Strategy ETF"},
+  {"symbol": "BTC", "displayName": "Bitcoin (BTC)", "apiSymbol": "BTC-USD"},
+  {"symbol": "PAXG", "displayName": "PAX Gold", "apiSymbol": "PAXG-USD"},
+  {"symbol": "XAUUSD", "displayName": "Gold / USD Spot", "apiSymbol": "XAUUSD=X"}
+]
