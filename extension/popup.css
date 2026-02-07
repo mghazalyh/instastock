@@ -153,9 +153,21 @@ tr:last-child td {
   display: flex;
 }
 
+.settings-panel h2,
+.settings-panel h3 {
+  margin: 0 0 8px 0;
+  font-size: 0.9rem;
+}
+
 .settings-panel label {
   font-size: 0.78rem;
   color: var(--muted);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .settings-panel input {
@@ -165,6 +177,14 @@ tr:last-child td {
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--text);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--muted);
 }
 
 .settings-panel small {
@@ -188,6 +208,46 @@ tr:last-child td {
   font-size: 0.7rem;
   background: rgba(75, 184, 255, 0.2);
   color: var(--accent);
+}
+
+.watchlist-editor {
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.watchlist-editor ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.watchlist-editor li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid #1f2b47;
+}
+
+.watchlist-editor li:last-child {
+  border-bottom: none;
+}
+
+.row-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.row-actions button {
+  padding: 4px 10px;
+  background: #1c253d;
 }
 
 .extended-cell {

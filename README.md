@@ -4,8 +4,8 @@ A Chrome/Brave action popup that mirrors the table in your reference screenshot 
 
 ## Features
 - **Single click refresh** – open the action button and press `Refresh` to pull the latest snapshot of your configured symbols.
-- **Extended-hours awareness** – derives the last trade in the pre-market and post-market windows from Yahoo's `includePrePost=true` chart feed; the “After Hours” column automatically labels values as `Pre` or `Post`.
-- **Configurable watchlist** – edit `extension/data/watchlist.json` to add/remove entries; set `apiSymbol` when Yahoo's symbol differs from what you want displayed.
+- **Extended-hours awareness** – derives the last trade in the pre-market and post-market windows from Yahoo's `includePrePost=true` chart feed; the “After Hours” column automatically labels values as `Pre` or `Post`. On weekends, 24/7 markets (crypto, metals tokens) float to the top while closed tickers are labeled.
+- **Configurable watchlist** – tweak tickers directly in the popup (add/edit/delete, mark as 24/7) or edit `extension/data/watchlist.json`; set `apiSymbol` when Yahoo's symbol differs from what you want displayed.
 - **IDE preview** – the same popup UI runs as a standalone web page so you can inspect styles/script changes with hot reload before loading the extension.
 - **Sample fallback** – if the network rate-limits you, the popup keeps showing sample data so the UI never renders empty.
 
@@ -38,12 +38,15 @@ Then open `http://localhost:4173/` in your browser (if you're on a LAN and need 
 5. Pin the “Overnight Watchlist” action icon and click it to launch the popup. Use `Refresh` to fetch the latest data.
 
 ## Customizing the watchlist
-`extension/data/watchlist.json` accepts objects with:
+You can manage the list from the popup/preview **Settings → Live Refresh & Watchlist** panel (no redeploy needed). Updates are saved to `chrome.storage` in the extension and `localStorage` in preview mode.
+
+If you prefer editing the seed file, `extension/data/watchlist.json` accepts objects with:
 ```json
-{ "symbol": "Row label", "displayName": "Long name", "apiSymbol": "Yahoo symbol" }
+{ "symbol": "Row label", "displayName": "Long name", "apiSymbol": "Yahoo symbol", "is24h": true }
 ```
 - `symbol` drives the “Symbol” column and state mapping.
 - `apiSymbol` is optional; omit it when Yahoo uses the same ticker. Use it for assets like metals (`XAUUSD=X`) or crypto (`BTC-USD`).
+- `is24h` should be `true` for assets that trade through the weekend (crypto, forex, tokenized metals). Those rows are prioritized when the traditional market is closed Friday night through Sunday evening (U.S. Eastern time).
 - Keep the list modest (≤10) to avoid Yahoo throttling.
 
 After editing the file, reload the extension (Extensions page → refresh icon) or refresh the popup.
