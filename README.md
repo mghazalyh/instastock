@@ -4,8 +4,9 @@ A Chrome/Brave action popup that mirrors the table in your reference screenshot 
 
 ## Features
 - **Single click refresh** – open the action button and press `Refresh` to pull the latest snapshot of your configured symbols.
-- **Extended-hours awareness** – derives the last trade in the pre-market and post-market windows from Yahoo's `includePrePost=true` chart feed; the “After Hours” column automatically labels values as `Pre` or `Post`. On weekends, 24/7 markets (crypto, metals tokens) float to the top while closed tickers are labeled.
-- **Configurable watchlist** – tweak tickers directly in the popup (add/edit/delete, mark as 24/7) or edit `extension/data/watchlist.json`; set `apiSymbol` when Yahoo's symbol differs from what you want displayed.
+- **Extended-hours awareness** – derives the last trade in the pre-market and post-market windows from Yahoo's `includePrePost=true` chart feed; the “After Hours” column automatically labels values as `Pre` or `Post`. On weekends, 24/7 markets (crypto, metals tokens) float to the top while closed tickers are labeled, and their spot prices come straight from Coinbase so they keep moving when Wall Street sleeps.
+- **Configurable watchlist** – tweak tickers directly in the popup (add/edit/delete, mark as 24/7) with built-in Yahoo lookup for stocks, futures, metals, and crypto, or edit `extension/data/watchlist.json`; set `apiSymbol` when Yahoo's symbol differs from what you want displayed.
+- **Personal text sizing** – adjust the popup’s text scale (Compact/Standard/Comfortable) from the settings panel and it sticks between sessions.
 - **IDE preview** – the same popup UI runs as a standalone web page so you can inspect styles/script changes with hot reload before loading the extension.
 - **Sample fallback** – if the network rate-limits you, the popup keeps showing sample data so the UI never renders empty.
 
@@ -26,7 +27,11 @@ preview/
 npm install
 npm run preview
 ```
-The preview script runs Vite with a proxy so requests to `/v7/finance/spark` are forwarded to `https://query1.finance.yahoo.com`. Your browser loads `http://localhost:4173/preview/`, but every Yahoo call goes through the dev server, avoiding CORS issues.
+The preview script runs Vite with proxies so data requests hit Yahoo and Coinbase through the dev server:
+- `/v7/finance/spark` → `https://query1.finance.yahoo.com`
+- `/v1/finance/search` → `https://query2.finance.yahoo.com`
+- `/coinbase/products/...` → `https://api.exchange.coinbase.com`
+Your browser loads `http://localhost:4173/`, but every Yahoo call goes through the dev server, avoiding CORS issues.
 
 Then open `http://localhost:4173/` in your browser (if you're on a LAN and need to share, use your machine's IP but keep the same port).
 
@@ -47,7 +52,10 @@ If you prefer editing the seed file, `extension/data/watchlist.json` accepts obj
 - `symbol` drives the “Symbol” column and state mapping.
 - `apiSymbol` is optional; omit it when Yahoo uses the same ticker. Use it for assets like metals (`XAUUSD=X`) or crypto (`BTC-USD`).
 - `is24h` should be `true` for assets that trade through the weekend (crypto, forex, tokenized metals). Those rows are prioritized when the traditional market is closed Friday night through Sunday evening (U.S. Eastern time).
+- `source` chooses which provider powers the quote (`yahoo` or `coinbase`). If you leave it blank the popup picks a sensible default based on the symbol/type.
 - Keep the list modest (≤10) to avoid Yahoo throttling.
+
+Tip: use the **Find ticker** search box inside the popup to autocomplete symbols via Yahoo Finance. Clicking a suggestion auto-fills the symbol, display name, API symbol, and 24/7 flag so you don’t have to memorize exchange suffixes.
 
 After editing the file, reload the extension (Extensions page → refresh icon) or refresh the popup.
 

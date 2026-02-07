@@ -30,6 +30,17 @@ function getServerConfig() {
         changeOrigin: true,
         secure: true,
       },
+      "/v1": {
+        target: "https://query2.finance.yahoo.com",
+        changeOrigin: true,
+        secure: true,
+      },
+      "/coinbase": {
+        target: "https://api.exchange.coinbase.com",
+        changeOrigin: true,
+        secure: true,
+        rewrite: (path) => path.replace(/^\/coinbase/, ""),
+      },
     },
   };
 }

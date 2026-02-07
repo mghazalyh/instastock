@@ -1,8 +1,8 @@
 [
-  {"symbol": "GME", "displayName": "GameStop Corp", "is24h": false},
-  {"symbol": "SIVR", "displayName": "abrdn Physical Silver Shares ETF", "is24h": false},
-  {"symbol": "BITO", "displayName": "ProShares Bitcoin Strategy ETF", "is24h": false},
-  {"symbol": "BTC", "displayName": "Bitcoin (BTC)", "apiSymbol": "BTC-USD", "is24h": true},
-  {"symbol": "PAXG", "displayName": "PAX Gold", "apiSymbol": "PAXG-USD", "is24h": true},
-  {"symbol": "XAUUSD", "displayName": "Gold / USD Spot", "apiSymbol": "XAUUSD=X", "is24h": false}
+  {"symbol": "GME", "displayName": "GameStop Corp", "is24h": false, "source": "yahoo"},
+  {"symbol": "SIVR", "displayName": "abrdn Physical Silver Shares ETF", "is24h": false, "source": "yahoo"},
+  {"symbol": "BITO", "displayName": "ProShares Bitcoin Strategy ETF", "is24h": false, "source": "yahoo"},
+  {"symbol": "BTC-USD", "displayName": "Bitcoin USD", "apiSymbol": "BTC-USD", "is24h": true, "source": "coinbase"},
+  {"symbol": "ETH-USD", "displayName": "Ethereum USD", "apiSymbol": "ETH-USD", "is24h": true, "source": "coinbase"},
+  {"symbol": "PAXG-USD", "displayName": "PAX Gold USD", "apiSymbol": "PAXG-USD", "is24h": true, "source": "coinbase"}
 ]

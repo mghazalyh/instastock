@@ -17,5 +17,9 @@
     "default_title": "Open Overnight Watchlist",
     "default_popup": "popup.html"
   },
-  "host_permissions": ["https://query1.finance.yahoo.com/*"]
+  "host_permissions": [
+    "https://query1.finance.yahoo.com/*",
+    "https://query2.finance.yahoo.com/*",
+    "https://api.exchange.coinbase.com/*"
+  ]
 }

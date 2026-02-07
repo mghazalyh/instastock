@@ -1,6 +1,11 @@
 :root {
   color-scheme: dark;
-  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family:
+    "Inter",
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
   --bg: #0e1524;
   --panel: #141c2f;
   --border: #1f2a44;
@@ -9,6 +14,11 @@
   --accent: #4bb8ff;
   --positive: #17d88a;
   --negative: #ff4e70;
+  --font-scale: 1;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
 }
 
 * {
@@ -52,7 +62,9 @@ button {
   color: var(--text);
   padding: 6px 12px;
   cursor: pointer;
-  transition: border 0.2s, background 0.2s;
+  transition:
+    border 0.2s,
+    background 0.2s;
 }
 
 button:hover:not(:disabled) {
@@ -94,10 +106,12 @@ thead {
   background: #1c253d;
 }
 
-th, td {
-  padding: 10px;
+th,
+td {
+  padding: 10px 12px;
   text-align: left;
   border-bottom: 1px solid #1f2b47;
+  vertical-align: top;
 }
 
 th {
@@ -113,9 +127,29 @@ tr:last-child td {
 
 .symbol {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
   font-weight: 600;
+}
+
+.symbol-code {
+  font-size: 1rem;
+}
+
+.symbol-name {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.symbol-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.symbol-tags:empty {
+  display: none;
 }
 
 .tag {
@@ -124,6 +158,10 @@ tr:last-child td {
   padding: 2px 6px;
   border-radius: 4px;
   color: var(--muted);
+}
+
+.badge-muted {
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .muted {
@@ -217,6 +255,35 @@ tr:last-child td {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.lookup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lookup-row {
+  display: flex;
+  gap: 8px;
+}
+
+.lookup-row input {
+  flex: 1;
+}
+
+.lookup-row button {
+  min-width: 90px;
+}
+
+.suggestions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .watchlist-editor ul {
